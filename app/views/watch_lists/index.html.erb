@@ -1,0 +1,27 @@
+<h1>WatchList#index</h1>
+
+<div class="container border border-dark">
+  <div class="row">
+    <% @lists.each do |list| %>
+      <div class="col-md-4">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title"><%= list.name %></h5>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<div class="container">
+  <div class="row">
+    <div class="col-md-12">
+      <h1>New Watch List</h1>
+      <%= simple_form_for @list do |f| %>
+        <%= f.input :name %>
+        <%= f.submit "Create Watch List", class: "btn btn-primary" %>
+      <% end %>
+    </div>
+  </div>
+</div>

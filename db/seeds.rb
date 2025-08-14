@@ -46,7 +46,7 @@ movies.each do |movie|
   new_movie = WatchMovie.new(
     title: movie["title"],
     overview: movie["overview"],
-    poster_url: movie["poster_path"],
+    poster_url: "https://image.tmdb.org/t/p/w500#{movie["poster_path"]}",
     year: movie["release_date"].split("-")[0].to_i
   )
   
