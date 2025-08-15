@@ -1,6 +1,7 @@
 class WatchMovie < ApplicationRecord
   has_many :watch_movie_genres, dependent: :destroy
   has_many :watch_genres, through: :watch_movie_genres
+  # has_many :watch_movie_lists
   
   validates :title, presence: true, uniqueness: true
   validates :overview, presence: true
