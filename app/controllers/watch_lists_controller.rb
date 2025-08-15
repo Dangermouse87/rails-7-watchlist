@@ -7,16 +7,13 @@ class WatchListsController < ApplicationController
 
   def show; end
 
-  def new
-    @list = WatchList.new
-  end
-
   def create
     @list = WatchList.new(watch_list_params)
     if @list.save
       redirect_to watch_lists_path, notice: "Watch list created successfully"
     else
-      redirect_to new_watch_list_path, status: :unprocessable_entity
+      @lists = WatchList.all
+      render :index, status: :unprocessable_entity
     end
   end
 
